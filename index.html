@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SSO Universitas</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .hidden { display: none !important; }
@@ -14,36 +19,41 @@
         @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
     </style>
 </head>
-<body class="bg-gray-50 h-screen flex flex-col font-sans">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 h-screen flex flex-col font-sans transition-colors duration-300">
     
     <!-- Bagian Login -->
-    <div id="login-section" class="flex-1 flex items-center justify-center p-4">
-        <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md border border-gray-100">
+    <div id="login-section" class="flex-1 flex items-center justify-center p-4 relative">
+        <!-- Toggle Dark Mode (Login Page) -->
+        <button onclick="toggleDarkMode()" class="absolute top-4 right-4 p-2.5 rounded-full bg-white dark:bg-gray-800 text-gray-600 dark:text-yellow-400 shadow-md border border-gray-200 dark:border-gray-700 hover:scale-105 transition" title="Ganti Tema">
+            <i class="theme-icon fa-solid fa-moon text-lg"></i>
+        </button>
+
+        <div class="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg w-full max-w-md border border-gray-100 dark:border-gray-700 transition-colors duration-300">
             <div class="text-center mb-8">
                 <div class="bg-blue-600 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl shadow-md">
                     <i class="fa-solid fa-graduation-cap"></i>
                 </div>
-                <h1 class="text-2xl font-bold text-gray-800">SSO Universitas</h1>
-                <p class="text-gray-500 mt-2 text-sm">Satu akun untuk semua layanan akademik</p>
+                <h1 class="text-2xl font-bold text-gray-800 dark:text-white">SSO Universitas</h1>
+                <p class="text-gray-500 dark:text-gray-400 mt-2 text-sm">Satu akun untuk semua layanan akademik</p>
             </div>
             
             <form id="login-form" class="space-y-4">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">NIM / NIDN</label>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">NIM / NIDN</label>
                     <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 dark:text-gray-500">
                             <i class="fa-solid fa-user"></i>
                         </div>
-                        <input type="text" value="230199999" class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" required>
+                        <input type="text" value="230199999" class="w-full pl-10 pr-4 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" required>
                     </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Kata Sandi</label>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Kata Sandi</label>
                     <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 dark:text-gray-500">
                             <i class="fa-solid fa-lock"></i>
                         </div>
-                        <input type="password" value="password123" class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" required>
+                        <input type="password" value="password123" class="w-full pl-10 pr-4 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" required>
                     </div>
                 </div>
                 
@@ -58,7 +68,7 @@
     <!-- Bagian Dashboard -->
     <div id="dashboard-section" class="hidden flex-col h-full">
         <!-- Navbar -->
-        <nav class="bg-blue-600 text-white shadow-md p-4 flex justify-between items-center">
+        <nav class="bg-blue-600 dark:bg-gray-800 border-b border-transparent dark:border-gray-700 text-white shadow-md p-4 flex justify-between items-center transition-colors duration-300">
             <div class="flex items-center space-x-3">
                 <i class="fa-solid fa-graduation-cap text-2xl"></i>
                 <span class="font-bold text-lg hidden sm:block">Portal SSO Universitas</span>
@@ -66,10 +76,14 @@
             <div class="flex items-center space-x-4">
                 <div class="text-right hidden sm:block">
                     <div class="text-sm font-bold">Budi Santoso</div>
-                    <div class="text-xs text-blue-200">Mahasiswa - Aktif</div>
+                    <div class="text-xs text-blue-200 dark:text-gray-400">Mahasiswa - Aktif</div>
                 </div>
-                <img src="https://ui-avatars.com/api/?name=Budi+Santoso&background=ffffff&color=2563eb" alt="Profile" class="w-10 h-10 rounded-full border-2 border-white">
-                <button onclick="logout()" class="text-white hover:text-red-200 transition p-2" title="Keluar">
+                <img src="https://ui-avatars.com/api/?name=Budi+Santoso&background=ffffff&color=2563eb" alt="Profile" class="w-10 h-10 rounded-full border-2 border-white dark:border-gray-600">
+                <!-- Toggle Dark Mode (Dashboard) -->
+                <button onclick="toggleDarkMode()" class="text-white dark:text-yellow-400 hover:text-yellow-200 transition p-2" title="Ganti Tema">
+                    <i class="theme-icon fa-solid fa-moon text-xl"></i>
+                </button>
+                <button onclick="logout()" class="text-white hover:text-red-300 transition p-2" title="Keluar">
                     <i class="fa-solid fa-right-from-bracket text-xl"></i>
                 </button>
             </div>
@@ -78,45 +92,45 @@
         <!-- Konten Utama -->
         <div class="flex-1 p-6 max-w-6xl mx-auto w-full">
             <div class="mb-8">
-                <h2 class="text-2xl font-bold text-gray-800">Layanan Aplikasi Tersedia</h2>
-                <p class="text-gray-600 mt-1">Klik aplikasi untuk mengakses otomatis menggunakan token kredensial SSO Anda.</p>
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Layanan Aplikasi Tersedia</h2>
+                <p class="text-gray-600 dark:text-gray-400 mt-1">Klik aplikasi untuk mengakses otomatis menggunakan token kredensial SSO Anda.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Aplikasi 1 -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition">
-                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center text-xl mb-4">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 rounded-lg flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-book-open"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-gray-800">SIAKAD</h3>
-                    <p class="text-gray-500 text-sm mb-4">Sistem Informasi Akademik. Akses data nilai, KRS, dan jadwal kuliah.</p>
-                    <button onclick="accessApp('SIAKAD')" class="text-indigo-600 font-medium text-sm hover:text-indigo-800 flex items-center space-x-1">
+                    <h3 class="text-lg font-bold text-gray-800 dark:text-white">SIAKAD</h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm mb-4">Sistem Informasi Akademik. Akses data nilai, KRS, dan jadwal kuliah.</p>
+                    <button onclick="accessApp('SIAKAD')" class="text-indigo-600 dark:text-indigo-400 font-medium text-sm hover:text-indigo-800 dark:hover:text-indigo-300 flex items-center space-x-1">
                         <span>Akses Langsung</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
                 </div>
 
                 <!-- Aplikasi 2 -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition">
-                    <div class="w-12 h-12 bg-green-100 text-green-600 rounded-lg flex items-center justify-center text-xl mb-4">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-green-100 dark:bg-green-900/50 text-green-600 dark:text-green-400 rounded-lg flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-laptop-file"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-gray-800">E-Learning</h3>
-                    <p class="text-gray-500 text-sm mb-4">Platform pembelajaran daring, kuis, dan pengumpulan tugas kuliah.</p>
-                    <button onclick="accessApp('E-Learning')" class="text-green-600 font-medium text-sm hover:text-green-800 flex items-center space-x-1">
+                    <h3 class="text-lg font-bold text-gray-800 dark:text-white">E-Learning</h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm mb-4">Platform pembelajaran daring, kuis, dan pengumpulan tugas kuliah.</p>
+                    <button onclick="accessApp('E-Learning')" class="text-green-600 dark:text-green-400 font-medium text-sm hover:text-green-800 dark:hover:text-green-300 flex items-center space-x-1">
                         <span>Akses Langsung</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
                 </div>
 
                 <!-- Aplikasi 3 -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition">
-                    <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-lg flex items-center justify-center text-xl mb-4">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900/50 text-orange-600 dark:text-orange-400 rounded-lg flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-book"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-gray-800">E-Library</h3>
-                    <p class="text-gray-500 text-sm mb-4">Perpustakaan digital, peminjaman buku, dan akses jurnal akademik.</p>
-                    <button onclick="accessApp('E-Library')" class="text-orange-600 font-medium text-sm hover:text-orange-800 flex items-center space-x-1">
+                    <h3 class="text-lg font-bold text-gray-800 dark:text-white">E-Library</h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm mb-4">Perpustakaan digital, peminjaman buku, dan akses jurnal akademik.</p>
+                    <button onclick="accessApp('E-Library')" class="text-orange-600 dark:text-orange-400 font-medium text-sm hover:text-orange-800 dark:hover:text-orange-300 flex items-center space-x-1">
                         <span>Akses Langsung</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
@@ -137,21 +151,48 @@
         const loginBtn = document.getElementById('login-btn');
         const toastContainer = document.getElementById('toast-container');
 
+        // Inisialisasi Dark Mode dari localStorage
+        function applyTheme(isDark) {
+            const icons = document.querySelectorAll('.theme-icon');
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+                icons.forEach(icon => {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                });
+            } else {
+                document.documentElement.classList.remove('dark');
+                icons.forEach(icon => {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                });
+            }
+        }
+
+        function toggleDarkMode() {
+            const isDark = !document.documentElement.classList.contains('dark');
+            localStorage.setItem('sso-theme', isDark ? 'dark' : 'light');
+            applyTheme(isDark);
+            showToast(`Mode ${isDark ? 'Gelap' : 'Terang'} diaktifkan.`, 'info');
+        }
+
+        // Terapkan tema tersimpan saat halaman dibuka
+        if (localStorage.getItem('sso-theme') === 'dark') {
+            applyTheme(true);
+        }
+
         loginForm.addEventListener('submit', (e) => {
             e.preventDefault();
             
-            // Tampilkan animasi loading
             btnText.textContent = 'Memverifikasi...';
             btnSpinner.classList.remove('hidden');
             loginBtn.disabled = true;
 
-            // Simulasi proses verifikasi API/SSO (1,5 detik)
             setTimeout(() => {
                 loginSection.classList.add('hidden');
                 dashboardSection.classList.remove('hidden');
                 dashboardSection.classList.add('flex');
                 
-                // Kembalikan status tombol ke awal
                 btnText.textContent = 'Masuk SSO';
                 btnSpinner.classList.add('hidden');
                 loginBtn.disabled = false;
@@ -184,7 +225,6 @@
             
             toastContainer.appendChild(toast);
             
-            // Hapus otomatis setelah 3 detik
             setTimeout(() => {
                 toast.classList.replace('toast-enter', 'toast-leave');
                 setTimeout(() => toast.remove(), 300);
